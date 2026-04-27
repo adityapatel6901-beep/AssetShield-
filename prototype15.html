@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssetShield Sentinel - Digital Asset Protection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b0f19 0%, #0a0e17 100%);
+            color: #e2e8f0;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .asset-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 1px solid #334155;
+            transition: transform 0.2s;
+        }
+
+        .asset-card:hover {
+            transform: translateY(-4px);
+            border-color: #60a5fa;
+        }
+
+        .asset-thumb {
+            background: #1e293b;
+            height: 160px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .asset-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .hash {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            word-break: break-all;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-safe {
+            background: #166534;
+            color: #86efac;
+        }
+
+        .status-leaked {
+            background: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        .detection-panel {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .leak-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #60a5fa;
+            color: #60a5fa;
+        }
+
+        .blockchain-badge {
+            font-family: monospace;
+            font-size: 0.6rem;
+            background: #0f172a;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🛡️ AssetShield Sentinel</div>
+        <div><span class="blockchain-badge">⚡ Blockchain Registered: 1,284 assets</span></div>
+    </div>
+    <div class="container">
+        <div class="asset-grid">
+            <div class="asset-card">
+                <div class="asset-thumb">🏆</div>
+                <div class="asset-title">World Cup Final Goal</div>
+                <div class="hash">Hash: 0x7a3f...e91d</div>
+                <span class="status-badge status-safe">✓ Protected</span>
+            </div>
+            <div class="asset-card">
+                <div class="asset-thumb">🎬</div>
+                <div class="asset-title">Champions League Highlights</div>
+                <div class="hash">Hash: 0x2c8b...4f2a</div>
+                <span class="status-badge status-leaked">⚠️ Leak Detected</span>
+            </div>
+            <div class="asset-card">
+                <div class="asset-thumb">📸</div>
+                <div class="asset-title">Press Conference Photos</div>
+                <div class="hash">Hash: 0x9d4e...7b3c</div>
+                <span class="status-badge status-safe">✓ Protected</span>
+            </div>
+            <div class="asset-card">
+                <div class="asset-thumb">🎥</div>
+                <div class="asset-title">Exclusive Interview</div>
+                <div class="hash">Hash: 0x5f1a...2e8d</div>
+                <span class="status-badge status-leaked">⚠️ Unauthorized Use</span>
+            </div>
+        </div>
+
+        <div class="detection-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3>🔍 Real-time Leak Detection</h3>
+                <button class="btn" onclick="startScan()">Start Full Scan</button>
+            </div>
+            <div id="leakList">
+                <div class="leak-item">
+                    <span>🏆 World Cup Final Goal</span>
+                    <span>tiktok.com/@sportsfan123</span>
+                    <span style="color: #f87171;">UNAUTHORIZED</span>
+                    <button class="btn-outline" style="padding: 0.25rem 0.75rem;" onclick="takeDown(this)">Flag</button>
+                </div>
+                <div class="leak-item">
+                    <span>🎥 Exclusive Interview</span>
+                    <span>twitter.com/football_news</span>
+                    <span style="color: #f87171;">NO CREDIT</span>
+                    <button class="btn-outline" style="padding: 0.25rem 0.75rem;" onclick="takeDown(this)">Flag</button>
+                </div>
+                <div class="leak-item">
+                    <span>🏆 World Cup Final Goal</span>
+                    <span>reddit.com/r/sports</span>
+                    <span style="color: #fbbf24;">UNDER REVIEW</span>
+                    <button class="btn-outline" style="padding: 0.25rem 0.75rem;" onclick="takeDown(this)">Flag</button>
+                </div>
+            </div>
+            <div id="scanStatus" style="margin-top: 1rem; font-size: 0.8rem; color: #60a5fa;"></div>
+        </div>
+    </div>
+
+    <script>
+        function startScan() {
+            const statusDiv = document.getElementById('scanStatus');
+            statusDiv.innerHTML = '🔍 Scanning YouTube, Twitter, TikTok, Instagram...';
+            
+            setTimeout(() => {
+                const newLeak = document.createElement('div');
+                newLeak.className = 'leak-item';
+                newLeak.innerHTML = `
+                    <span>🎬 Champions League Highlights</span>
+                    <span>facebook.com/sportspage_new</span>
+                    <span style="color: #f87171;">UNAUTHORIZED</span>
+                    <button class="btn-outline" style="padding: 0.25rem 0.75rem;" onclick="takeDown(this)">Flag</button>
+                `;
+                document.getElementById('leakList').prepend(newLeak);
+                statusDiv.innerHTML = '✅ Scan complete. Found 1 new violation.';
+                
+                // Update asset card status
+                document.querySelectorAll('.asset-card')[3].querySelector('.status-badge').innerHTML = '⚠️ Leak Detected';
+                document.querySelectorAll('.asset-card')[3].querySelector('.status-badge').className = 'status-badge status-leaked';
+            }, 2000);
+        }
+
+        function takeDown(btn) {
+            btn.innerHTML = 'Reported';
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            alert('Takedown request submitted to platform. Auto-generated DMCA notice ready.');
+        }
+    </script>
+</body>
+</html>
